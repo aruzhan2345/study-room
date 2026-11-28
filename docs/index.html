@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#261d34">
+  <meta name="description" content="An animated study room with a Pomodoro timer, lo-fi radio, and a retro productivity desktop.">
+  <title>CAPSULE Study Room</title>
+  <link rel="icon" href="./assets/capsule.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/study-room.webp" as="image" media="(prefers-reduced-motion: no-preference)">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="desktop" id="desktop" data-time="day" data-weather="clear">
+    <div class="room-viewport" aria-label="Animated pixel-art study room">
+      <div class="scene" id="scene">
+        <picture>
+          <source srcset="./assets/study-room-still.webp" media="(prefers-reduced-motion: reduce)">
+          <img class="room-art" id="room-art" src="./assets/study-room.webp" width="1920" height="1080" alt="A pastel pixel-art desk with a vintage computer, a window overlooking the city, and a synth keyboard">
+        </picture>
+        <div class="glass" aria-hidden="true"><div class="weather-texture"></div><div class="weather-texture depth"></div></div>
+        <div class="lamp-light" aria-hidden="true"></div>
+        <div class="speaker-light" aria-hidden="true"></div>
+        <div class="crt-light" aria-hidden="true"></div>
+        <div id="hotspots"></div>
+      </div>
+    </div>
+    <header class="menubar">
+      <button class="wordmark" type="button" data-open="room" aria-label="Study Room settings">
+        Study Room
+      </button>
+      <div class="menubar-right">
+        <button type="button" class="conditions" data-open="room" id="conditions"></button>
+        <time id="clock" class="clock"></time>
+        <button type="button" class="icon-button header-fullscreen" data-action="fullscreen" aria-label="Enter fullscreen"></button>
+      </div>
+    </header>
+    <main id="windows" class="windows" aria-label="Study applications"></main>
+    <aside class="mini-radio" aria-label="Radio controls" id="mini-radio"></aside>
+    <div class="frame-select" aria-label="Room view">
+      <button type="button" data-action="frame-left" aria-label="Look toward the window">Window</button>
+      <button type="button" data-action="frame-right" aria-label="Look toward the computer" aria-pressed="true">Desk</button>
+    </div>
+    <footer class="taskbar">
+      <div class="dock-wrap">
+        <nav class="dock" id="dock" aria-label="Applications"></nav>
+        <button type="button" class="dock-immersive" data-action="immersive" aria-label="Enter immersive room view"></button>
+      </div>
+    </footer>
+    <button type="button" class="immersive-exit" data-action="immersive">Exit room view <kbd>Esc</kbd></button>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <audio id="music" preload="none"></audio>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

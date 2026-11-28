@@ -1,0 +1,9 @@
+{
+  "name": "capsule-study-room",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "check": "node --check docs/app.js && node --check docs/model.js && node --check docs/sound.js && node --check docs/views.js && node --check docs/icons.js && node --check scripts/serve.mjs"
+  }
+}
